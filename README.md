@@ -6,6 +6,35 @@ Prosta lista zadań w czystym HTML, CSS i JavaScript. Bez instalowania czegokolw
 
 Otwórz plik `index.html` w przeglądarce (dwuklik). To wszystko.
 
+## Instrukcja użytkownika
+
+### Dodawanie zadania
+Wpisz treść w pole „Co masz dziś do zrobienia?” i kliknij **Dodaj** (albo naciśnij Enter). Puste zadania nie są dodawane, a treść może mieć maksymalnie 120 znaków.
+
+### Oznaczanie jako zrobione
+Zaznacz pole wyboru obok zadania. Zrobione zadanie zostaje przekreślone. Ponowne kliknięcie przywraca je do aktywnych.
+
+### Usuwanie zadań
+- Kliknij **×** przy zadaniu, aby usunąć jedno zadanie.
+- Kliknij **Usuń zrobione** w stopce, aby jednym ruchem usunąć wszystkie zrobione zadania.
+
+### Filtrowanie listy
+Nad listą są trzy filtry:
+- **Wszystkie** pokazuje całą listę,
+- **Aktywne** pokazuje tylko zadania do zrobienia,
+- **Zrobione** pokazuje tylko zadania odhaczone.
+
+Filtr zmienia tylko widok. Zadania ukryte przez filtr nie znikają.
+
+### Tryb ciemny
+Użyj przełącznika trybu ciemnego, aby zmienić jasny wygląd na ciemny i z powrotem. Wybór jest zapamiętywany w przeglądarce, więc zostaje po odświeżeniu strony.
+
+### Licznik zadań
+W stopce widać, ile zadań zostało do zrobienia.
+
+### Gdzie są zapisane dane
+Zadania (i wybrany tryb wyglądu) są zapisywane w pamięci przeglądarki (`localStorage`). Nie trzeba konta ani serwera, ale dane są widoczne tylko w tej przeglądarce, na tym komputerze. Wyczyszczenie danych przeglądarki usuwa listę. Przy pierwszym uruchomieniu aplikacja pokazuje trzy przykładowe zadania.
+
 ## Struktura
 
 - `index.html` - struktura strony
