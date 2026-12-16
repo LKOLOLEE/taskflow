@@ -84,10 +84,22 @@ function setFilter(filter) {
   render();
 }
 
+// Polska odmiana słowa "zadanie": 1 zadanie, 2-4 zadania (ale 12-14 zadań), reszta zadań.
+function pluralizeTasks(count) {
+  if (count === 1) {
+    return "zadanie";
+  }
+  const lastDigit = count % 10;
+  const lastTwoDigits = count % 100;
+  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) {
+    return "zadania";
+  }
+  return "zadań";
+}
+
 function updateCounter() {
-  // TODO: licznik powinien pokazywać tylko NIEzrobione zadania
-  const remaining = tasks.length;
-  counter.textContent = `Pozostało: ${remaining} zadań`;
+  const remaining = tasks.filter((task) => !task.done).length;
+  counter.textContent = `Pozostało: ${remaining} ${pluralizeTasks(remaining)}`;
 }
 
 function render() {
