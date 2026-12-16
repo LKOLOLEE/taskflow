@@ -7,8 +7,22 @@ const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
 const counter = document.getElementById("task-counter");
 const clearDoneButton = document.getElementById("clear-done");
+const filterButtons = document.querySelectorAll(".filter");
+
+const FILTERS = {
+  all: () => true,
+  active: (task) => !task.done,
+  done: (task) => task.done,
+};
+
+const EMPTY_MESSAGES = {
+  all: "Brak zadań. Dodaj pierwsze!",
+  active: "Brak aktywnych zadań.",
+  done: "Brak zrobionych zadań.",
+};
 
 let tasks = loadTasks();
+let currentFilter = "all";
 
 function loadTasks() {
   try {
@@ -59,6 +73,17 @@ function clearDone() {
   render();
 }
 
+function setFilter(filter) {
+  if (!FILTERS[filter]) return;
+  currentFilter = filter;
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === filter;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+  render();
+}
+
 function updateCounter() {
   // TODO: licznik powinien pokazywać tylko NIEzrobione zadania
   const remaining = tasks.length;
@@ -68,14 +93,16 @@ function updateCounter() {
 function render() {
   list.innerHTML = "";
 
-  if (tasks.length === 0) {
+  const visibleTasks = tasks.filter(FILTERS[currentFilter]);
+
+  if (visibleTasks.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty";
-    empty.textContent = "Brak zadań. Dodaj pierwsze!";
+    empty.textContent = EMPTY_MESSAGES[currentFilter];
     list.appendChild(empty);
   }
 
-  tasks.forEach((task) => {
+  visibleTasks.forEach((task) => {
     const item = document.createElement("li");
     item.className = task.done ? "task task--done" : "task";
 
@@ -112,5 +139,9 @@ form.addEventListener("submit", (event) => {
 });
 
 clearDoneButton.addEventListener("click", clearDone);
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => setFilter(button.dataset.filter));
+});
 
 render();

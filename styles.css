@@ -61,6 +61,33 @@ body {
   background: #c4643f;
 }
 
+.filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.filter {
+  padding: 6px 12px;
+  border: 1px solid #d9d4cc;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b6b6b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: #d97757;
+  color: #c4643f;
+}
+
+.filter.is-active {
+  border-color: #d97757;
+  background: #d97757;
+  color: #ffffff;
+}
+
 .task-list {
   list-style: none;
   margin: 0;
