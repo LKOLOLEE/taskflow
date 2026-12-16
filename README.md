@@ -24,7 +24,7 @@ Nad listą są trzy filtry:
 - **Aktywne** pokazuje tylko zadania do zrobienia,
 - **Zrobione** pokazuje tylko zadania odhaczone.
 
-Filtr zmienia tylko widok. Zadania ukryte przez filtr nie znikają.
+Filtr zmienia tylko widok. Zadania ukryte przez filtr nie znikają. Po odświeżeniu strony lista wraca do widoku **Wszystkie**.
 
 ### Tryb ciemny
 Użyj przełącznika trybu ciemnego, aby zmienić jasny wygląd na ciemny i z powrotem. Wybór jest zapamiętywany w przeglądarce, więc zostaje po odświeżeniu strony.
