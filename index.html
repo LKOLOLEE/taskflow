@@ -24,6 +24,12 @@
       <button type="submit">Dodaj</button>
     </form>
 
+    <div class="filters" role="group" aria-label="Filtruj zadania">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Wszystkie</button>
+      <button type="button" class="filter" data-filter="active" aria-pressed="false">Aktywne</button>
+      <button type="button" class="filter" data-filter="done" aria-pressed="false">Zrobione</button>
+    </div>
+
     <ul id="task-list" class="task-list"></ul>
 
     <footer class="app__footer">
