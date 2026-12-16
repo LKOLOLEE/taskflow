@@ -121,6 +121,7 @@ function render() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = task.done;
+    checkbox.setAttribute("aria-label", `Oznacz jako zrobione: ${task.title}`);
     checkbox.addEventListener("change", () => toggleTask(task.id));
 
     const title = document.createElement("span");
@@ -130,7 +131,7 @@ function render() {
     const deleteButton = document.createElement("button");
     deleteButton.className = "task__delete";
     deleteButton.type = "button";
-    deleteButton.setAttribute("aria-label", "Usuń zadanie");
+    deleteButton.setAttribute("aria-label", `Usuń zadanie: ${task.title}`);
     deleteButton.textContent = "×";
     deleteButton.addEventListener("click", () => deleteTask(task.id));
 
